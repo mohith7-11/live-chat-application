@@ -1,0 +1,6 @@
+Flask>=2.2
+flask-socketio>=5.3
+kafka-python>=2.0
+eventlet
+gunicorn
+
