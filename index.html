@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat App</title>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+  <h2>Chat App</h2>
+  <div id="chat"></div>
+
+  <input id="messageInput" type="text" placeholder="Type your message..." />
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    const socket = io("http://localhost:5000");
+
+    // 🔹 Ask for username once
+    const username = prompt("Enter your name:") || "Anonymous";
+
+    // 🔹 Send message to server
+    function sendMessage() {
+      const text = document.getElementById("messageInput").value;
+      if (text.trim() !== "") {
+        socket.emit("outgoing_message", { user: username, text: text });
+        document.getElementById("messageInput").value = "";
+      }
+    }
+
+    // 🔹 Receive messages from server
+    socket.on("incoming_message", (data) => {
+      const { user, text } = data;
+      const msgBox = document.createElement("div");
+
+      // Show name + message
+      msgBox.textContent = `${user}: ${text}`;
+      document.getElementById("chat").appendChild(msgBox);
+    });
+  </script>
+</body>
+</html>
